@@ -54,7 +54,7 @@
    "slug": "odmasevanje-odtokov",
    "ime": "Odmaševanje odtokov",
    "url": "https://popravimvse.si/odmasevanje-odtokov/",
-   "opis": "Čiščenje in odmaševanje odtokov v kuhinji, kopalnici in WC ter čiščenje sifonov. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj, Slovenska Bistrica."
+   "opis": "Odmaševanje odtokov v kuhinji, kopalnici in WC, pregled kanalizacije s kamero in čiščenje cevi. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj."
   },
   {
    "slug": "ciscenje-bojlerja",
@@ -203,7 +203,7 @@
    "pot": "/odmasevanje-odtokov/",
    "url": "https://popravimvse.si/odmasevanje-odtokov/",
    "naslov": "Čiščenje in odmaševanje odtokov",
-   "opis": "Čiščenje in odmaševanje odtokov v kuhinji, kopalnici in WC ter čiščenje sifonov. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj, Slovenska Bistrica."
+   "opis": "Odmaševanje odtokov v kuhinji, kopalnici in WC, pregled kanalizacije s kamero in čiščenje cevi. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj."
   },
   {
    "pot": "/ciscenje-bojlerja/",
@@ -372,6 +372,12 @@
    "url": "https://popravimvse.si/reference/zlomljena-mrezica-na-pipi/",
    "naslov": "Zlomljena mrežica na pipi: kako sem jo odstranil, ne da bi poškodoval pipo",
    "opis": "Mrežica (perlator) na pipi se je zlomila v navoju. Odstranil sem jo, ne da bi poškodoval pipo, in pokazal, katero orodje uporabiti naslednjič."
+  },
+  {
+   "pot": "/video/smrad-iz-kanalizacije-kamera-najde-mascobo-v-cevi-2-del/",
+   "url": "https://popravimvse.si/video/smrad-iz-kanalizacije-kamera-najde-mascobo-v-cevi-2-del/",
+   "naslov": "Smrad iz kanalizacije? Kamera najde maščobo v cevi (2. del)",
+   "opis": "Hišni mojster Sebastjan Stjepanović s kanalizacijsko kamero pregleda glavni kanalizacijski vod hiše, iz katere smrdi kanalizacija."
   },
   {
    "pot": "/video/sajenje-lovorikovca-30-sadik-ob-dovozu-skozi-kopreno-proti-plevelu/",

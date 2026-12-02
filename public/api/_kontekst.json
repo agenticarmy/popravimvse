@@ -102,7 +102,7 @@
    "slug": "tesarska-dela",
    "ime": "Tesarska dela in pohištvo",
    "url": "https://popravimvse.si/tesarska-dela/",
-   "opis": "Tesarska dela na domu: montaža pohištva in kuhinje, viseče omarice, police, popravila lesa. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj, Sl. Bistrica."
+   "opis": "Tesarska dela na domu: montaža pohištva in kuhinje, police, popravila lesa, sanacija lesnega črva. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj."
   },
   {
    "slug": "selitve-in-prenosi",
@@ -251,7 +251,7 @@
    "pot": "/tesarska-dela/",
    "url": "https://popravimvse.si/tesarska-dela/",
    "naslov": "Tesarska dela in montaža pohištva",
-   "opis": "Tesarska dela na domu: montaža pohištva in kuhinje, viseče omarice, police, popravila lesa. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj, Sl. Bistrica."
+   "opis": "Tesarska dela na domu: montaža pohištva in kuhinje, police, popravila lesa, sanacija lesnega črva. 35 € na uro, prevoz vključen. Maribor, Lenart, Ptuj."
   },
   {
    "pot": "/selitve-in-prenosi/",
@@ -372,6 +372,18 @@
    "url": "https://popravimvse.si/reference/zlomljena-mrezica-na-pipi/",
    "naslov": "Zlomljena mrežica na pipi: kako sem jo odstranil, ne da bi poškodoval pipo",
    "opis": "Mrežica (perlator) na pipi se je zlomila v navoju. Odstranil sem jo, ne da bi poškodoval pipo, in pokazal, katero orodje uporabiti naslednjič."
+  },
+  {
+   "pot": "/video/roleta-se-ne-spusti-do-konca-zvite-lamele-v-5-nadstropju/",
+   "url": "https://popravimvse.si/video/roleta-se-ne-spusti-do-konca-zvite-lamele-v-5-nadstropju/",
+   "naslov": "Roleta se ne spusti do konca? Zvite lamele v 5. nadstropju",
+   "opis": "Hišni mojster Sebastjan Stjepanović v petem nadstropju popravi roleto, ki se ne spusti do konca: roleta je zbežala iz vodila, lamele so zvite, vodilo je bilo …"
+  },
+  {
+   "pot": "/video/lesni-crv-v-ostresju-sanacija-tramov-pred-izdelavo-mansarde/",
+   "url": "https://popravimvse.si/video/lesni-crv-v-ostresju-sanacija-tramov-pred-izdelavo-mansarde/",
+   "naslov": "Lesni črv v ostrešju: sanacija tramov pred izdelavo mansarde",
+   "opis": "Hišni mojster Sebastjan Stjepanović pred izdelavo mansarde sanira tram, ki so ga napadle ličinke lesnih hroščev (lesni črv): s sekiro oklesti napadeno …"
   },
   {
    "pot": "/video/smrad-iz-kanalizacije-kamera-najde-mascobo-v-cevi-2-del/",

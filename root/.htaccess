@@ -17,6 +17,8 @@ RewriteRule ^vodovodna-popravila/?$ https://popravimvse.si/kopalniska-oprema/ [R
 RewriteRule ^elektro-montaze/?$ https://popravimvse.si/montaza-tv-in-polic/ [R=301,L]
 RewriteRule ^zidarska-dela-knauf/?$ https://popravimvse.si/pleskanje-in-kitanje/ [R=301,L]
 RewriteRule ^manjsa-betonska-dela/?$ https://popravimvse.si/kosnja-in-urejanje-okolice/ [R=301,L]
+# kratka povezava za stranke: navodila za fotografije in mere okovja (dec. 2026)
+RewriteRule ^okovje/?$ https://popravimvse.si/popravilo-vrat-in-oken/#fotografije [R=301,NE,L]
 # brez index.html v naslovu
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]

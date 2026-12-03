@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" font-family="Archivo, Arial, Helvetica, sans-serif"><title>Dve kljuki od spredaj: brez ključavnice in s ključavnico pod kljuko</title><rect width="320" height="320" fill="#F5F7F6"/>
+<rect x="58" y="62" width="34" height="150" rx="16" fill="#FFFFFF" stroke="#16232B" stroke-width="4"/>
+<rect x="75" y="88" width="92" height="18" rx="9" fill="#4B5A62" stroke="#16232B" stroke-width="3"/>
+<circle cx="75" cy="97" r="12" fill="#DDE3E0" stroke="#16232B" stroke-width="3"/>
+<rect x="198" y="62" width="34" height="196" rx="16" fill="#FFFFFF" stroke="#16232B" stroke-width="4"/>
+<rect x="215" y="88" width="92" height="18" rx="9" fill="#4B5A62" stroke="#16232B" stroke-width="3"/>
+<circle cx="215" cy="97" r="12" fill="#DDE3E0" stroke="#16232B" stroke-width="3"/>
+<circle cx="215" cy="214" r="8" fill="#16232B"/><rect x="211" y="214" width="8" height="20" rx="2" fill="#16232B"/>
+<circle cx="215" cy="222" r="24" fill="none" stroke="#1D6A58" stroke-width="4"/>
+<text x="75" y="250" text-anchor="middle" font-size="20" font-weight="800" fill="#4B5A62">brez ključa</text>
+<text x="215" y="296" text-anchor="middle" font-size="20" font-weight="800" fill="#1D6A58">s ključem</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" font-family="Archivo, Arial, Helvetica, sans-serif"><title>Telefon snema kljuko, ki se obrača v obe smeri; zvočni valovi med telefonom in kljuko</title><rect width="320" height="320" fill="#F5F7F6"/>
+<rect x="30" y="62" width="104" height="198" rx="18" fill="#16232B"/>
+<rect x="40" y="80" width="84" height="148" rx="6" fill="#DDE3E0"/>
+<circle cx="56" cy="94" r="6" fill="#C8432B"/>
+<circle cx="82" cy="244" r="9" fill="#C8432B"/>
+<g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round">
+<path d="M148 140 Q158 160 148 180"/><path d="M160 128 Q176 160 160 192"/></g>
+<rect x="206" y="112" width="32" height="112" rx="15" fill="#FFFFFF" stroke="#16232B" stroke-width="4"/>
+<rect x="222" y="128" width="78" height="16" rx="8" fill="#4B5A62" stroke="#16232B" stroke-width="3"/>
+<circle cx="222" cy="136" r="11" fill="#DDE3E0" stroke="#16232B" stroke-width="3"/>
+<g fill="none" stroke="#1D6A58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M296 112 Q296 72 248 70"/><path d="M260 59 L247 70 L260 81"/>
+<path d="M296 162 Q296 202 248 204"/><path d="M260 193 L247 204 L260 215"/></g>
+<text x="160" y="300" text-anchor="middle" font-size="20" font-weight="800" fill="#1D6A58">zaprto in odprto</text>
+</svg>

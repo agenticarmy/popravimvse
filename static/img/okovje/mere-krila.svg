@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Archivo, Arial, Helvetica, sans-serif"><title>Okno in balkonska vrata od znotraj: višina in širina krila ter višina kljuke od spodnjega roba krila</title><rect width="760" height="440" fill="#F5F7F6"/>
+<text x="185" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#16232B">okno</text>
+
+<rect x="78" y="138" width="214" height="234" fill="#E4E9E6" stroke="#B8C2BD" stroke-width="2"/>
+<rect x="90" y="150" width="190" height="210" fill="#FFFFFF" stroke="#16232B" stroke-width="5"/>
+<rect x="114" y="174" width="142" height="162" fill="#DCE8EC" stroke="#16232B" stroke-width="2"/>
+<rect x="255" y="236" width="14" height="38" rx="5" fill="#DDE3E0" stroke="#16232B" stroke-width="2.5"/>
+<rect x="257" y="255" width="10" height="58" rx="5" fill="#4B5A62" stroke="#16232B" stroke-width="2"/>
+<circle cx="262" cy="255" r="4.5" fill="#1D6A58"/>
+<rect x="66" y="372" width="238" height="10" fill="#B8C2BD"/>
+<path d="M88 150 H40" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M88 360 H40" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M52 152 V358"/><path d="M44 164 L52 152 L60 164"/><path d="M44 346 L52 358 L60 346"/></g><text x="30" y="255" transform="rotate(-90 30 255)" text-anchor="middle" font-size="22" font-weight="800" fill="#1D6A58">višina krila</text>
+<path d="M90 362 V412" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M280 362 V412" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M92 400 H278"/><path d="M104 392 L92 400 L104 408"/><path d="M266 392 L278 400 L266 408"/></g>
+<text x="185" y="434" text-anchor="middle" font-size="22" font-weight="800" fill="#1D6A58">širina krila</text>
+<path d="M268 255 H326" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M282 360 H326" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M316 257 V358"/><path d="M308 269 L316 257 L324 269"/><path d="M308 346 L316 358 L324 346"/></g>
+<text x="330" y="300" font-size="22" font-weight="800" fill="#1D6A58">višina</text>
+<text x="330" y="324" font-size="22" font-weight="800" fill="#1D6A58">kljuke</text>
+<text x="626" y="38" font-size="22" font-weight="800" fill="#16232B">balkonska</text>
+<text x="626" y="62" font-size="22" font-weight="800" fill="#16232B">vrata</text>
+
+<rect x="428" y="12" width="184" height="360" fill="#E4E9E6" stroke="#B8C2BD" stroke-width="2"/>
+<rect x="440" y="24" width="160" height="336" fill="#FFFFFF" stroke="#16232B" stroke-width="5"/>
+<rect x="464" y="48" width="112" height="288" fill="#DCE8EC" stroke="#16232B" stroke-width="2"/>
+<rect x="577" y="166" width="14" height="38" rx="5" fill="#DDE3E0" stroke="#16232B" stroke-width="2.5"/>
+<rect x="579" y="185" width="10" height="58" rx="5" fill="#4B5A62" stroke="#16232B" stroke-width="2"/>
+<circle cx="584" cy="185" r="4.5" fill="#1D6A58"/>
+<path d="M438 24 H404" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M438 360 H404" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M414 26 V358"/><path d="M406 38 L414 26 L422 38"/><path d="M406 346 L414 358 L422 346"/></g><text x="394" y="192" transform="rotate(-90 394 192)" text-anchor="middle" font-size="22" font-weight="800" fill="#1D6A58">višina krila</text>
+<path d="M440 362 V412" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M600 362 V412" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M442 400 H598"/><path d="M454 392 L442 400 L454 408"/><path d="M586 392 L598 400 L586 408"/></g>
+<text x="520" y="434" text-anchor="middle" font-size="22" font-weight="800" fill="#1D6A58">širina krila</text>
+<path d="M590 185 H648" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M602 360 H648" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M638 187 V358"/><path d="M630 199 L638 187 L646 199"/><path d="M630 346 L638 358 L646 346"/></g>
+<text x="652" y="270" font-size="22" font-weight="800" fill="#1D6A58">višina</text>
+<text x="652" y="294" font-size="22" font-weight="800" fill="#1D6A58">kljuke</text>
+</svg>

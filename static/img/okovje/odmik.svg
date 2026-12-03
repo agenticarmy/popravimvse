@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" font-family="Archivo, Arial, Helvetica, sans-serif"><title>Krilo v prerezu od zgoraj: odmik od kovinske letve na robu krila do sredine kljuke, ne od zunanjega roba krila</title><rect width="760" height="400" fill="#F5F7F6"/>
+<text x="255" y="52" text-anchor="middle" font-size="18" fill="#4B5A62">zunanja stran</text>
+<text x="48" y="300" font-size="18" fill="#4B5A62">notranja stran (prostor)</text>
+<path d="M40 70 H470 V210 H560 V270 H40 Z" fill="#FFFFFF" stroke="#16232B" stroke-width="5" stroke-linejoin="round"/>
+<text x="120" y="170" font-size="20" fill="#4B5A62">krilo v prerezu</text>
+<rect x="400" y="110" width="66" height="80" fill="#DDE3E0" stroke="#4B5A62" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="466" y="98" width="14" height="104" rx="2" fill="#B8C2BD" stroke="#16232B" stroke-width="3"/>
+<path d="M482 104 L500 86" stroke="#16232B" stroke-width="2"/>
+<text x="504" y="84" font-size="20" font-weight="700" fill="#16232B">kovinska letev</text>
+<rect x="360" y="270" width="50" height="18" rx="4" fill="#DDE3E0" stroke="#16232B" stroke-width="3"/>
+<rect x="370" y="288" width="30" height="40" rx="8" fill="#4B5A62" stroke="#16232B" stroke-width="3"/>
+<text x="356" y="318" text-anchor="end" font-size="20" font-weight="700" fill="#16232B">sredina kljuke</text>
+<path d="M385 120 V352" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M480 98 V352" fill="none" stroke="#1D6A58" stroke-width="2.5" stroke-dasharray="6 6"/><g fill="none" stroke="#1D6A58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M387 340 H478"/><path d="M399 332 L387 340 L399 348"/><path d="M466 332 L478 340 L466 348"/></g>
+<text x="432" y="384" text-anchor="middle" font-size="26" font-weight="800" fill="#1D6A58">odmik</text>
+<g stroke="#C8432B" stroke-width="4" stroke-linecap="round"><path d="M550 230 L570 250"/><path d="M570 230 L550 250"/></g>
+<text x="580" y="248" font-size="20" font-weight="800" fill="#C8432B">ne od roba krila</text>
+</svg>

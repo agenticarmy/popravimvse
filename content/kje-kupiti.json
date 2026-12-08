@@ -1,6 +1,6 @@
 {
   "_opomba": "Povezave na najcenejše ustrezne izdelke (Claude izbral 26. 10. 2026, Sebastjan potrdi). Cene se NE objavljajo – pogoji Bauhaus/Merkur. Uporablja build.py (seznami Kaj kupiti).",
-  "preverjeno": "2026-10-26",
+  "preverjeno": "2026-12-08",
   "trgovine": [
     {
       "id": "bauhaus",
@@ -96,8 +96,8 @@
       "ime": "Podloga za laminat s parno zaporo",
       "vrsta": "izdelek",
       "bauhaus": {
-        "url": "https://www.bauhaus.si/talna-zvocna-izolacija-in-podloge/podlozna-podloga-selitac/p/23610460",
-        "izdelek": "Podložna podloga Selitac (10,63 m², 3 mm)"
+        "url": "https://www.bauhaus.si/talna-zvocna-izolacija-in-podloge/logoclic-blazilna-podloga-aqua-stop-smart-limited/p/26878009",
+        "izdelek": "LOGOCLIC Blažilna podloga Aqua Stop Smart Limited (15 m², 2 mm, z vgrajeno parno zaporo)"
       },
       "obi": {
         "url": "https://www.obi.si/p/parketna-in-laminatna-podloga-selitflex-3-mm-10-m2-z-aquastop-923710",
@@ -406,7 +406,7 @@
         "izdelek": "Talne letve (za laminat)"
       },
       "merkur": {
-        "url": "https://www.merkur.si/gradnja/stenske-in-talne-obloge/dodatki-za-talne-obloge/zakljucne-letve/",
+        "url": "https://www.merkur.si/gradnja/stenske-in-talne-obloge/dodatki-za-talne-obloge/zakljucne-letve-za-telne-obloge/",
         "izdelek": "Talne letve (za laminat)"
       }
     },

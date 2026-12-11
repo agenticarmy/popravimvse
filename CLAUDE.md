@@ -46,4 +46,9 @@ in odgovore na vprašanja gledalcev → Sebastjan objavi s klikom (nikoli samode
 (kom_has_link zavrne), samo slovenski kanali (10. 11.: govor po Geminiju ≠ sl ali strojni prevod → neprimerno brez klica Claude; tuji kanali in »uradni kanal @… v slovenščini« se ne predlagajo, spremljani dobijo opozorilo), tudi odgovori gledalcem, do 5 predlogov na dan, največ 8 objav na dan. Povezati se sme samo kanal
 UCOO6ihJvxkvTwFfNguWNO7w (yt-oauth.php zavrne drugega). Izkušnje v 1. osebi samo iz nastavitev (kom_izkusnje) in »iz_prakse« (_kontekst.json). Podatki tujih videov 30 dni.
 Lokalni preizkus: PV_YT_URL, PV_GOOGLE_AUTH_URL, PV_GOOGLE_TOKEN_URL, PV_GOOGLE_REVOKE_URL, PV_GEMINI_URL (+ PV_ANTHROPIC_URL, PV_STORAGE, PV_MAIL_DIR).
+Odtoki in kanalizacija (11. 12. 2026): OZS je Sebastjanu potrdil, da sme odmaševati v hiši in stanovanju (umivalnik, WC, cevi v steni) brez obrtnega dovoljenja.
+Čiščenje kanalizacije: /ciscenje-kanalizacije/ (storitev, na domači brez ploščice – NO_TILE) + vodniki /ciscenje-kanalizacije/<ime>/ (content/ciscenje-kanalizacije__*.html, GUIDES v build.py, Article).
+Območje za kanalizacijo do 60 km od Pernice (KANAL_KM, KANAL_KRAJI; Service areaServed GeoCircle); zunaj običajnega območja samo delo z oceno vsaj 4 ure ali z drugo stranko v bližini isti dan; prevoz vedno vključen, 35 €/h.
+Oprema: Kärcher K 5 (do 145 bar, 500 l/h, sesa vodo iz posode), visokotlačna cev do 30 m, kanalizacijska kamera z metrskimi oznakami (30 m), endoskopski kameri, spirali (15 m za 50–150 mm, aku 7,6 m), nastavki za obloge 40–50 mm.
+NI sprejemnika (lokatorja): ne obljubljaj določanja točke ali globine s površine. Ne prazni greznic in MKČN (javna služba), ne čisti javne kanalizacije; v bloku samo odtoke v stanovanju.
 Glavna prednost (USP, 27. 10. 2026): en mojster namesto desetih – več drobnih popravil v enem obisku (/drobna-popravila/ s seznamom za obkljukanje).

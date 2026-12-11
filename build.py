@@ -55,6 +55,7 @@ SERVICES = [
     ('polaganje-talnih-oblog', 'Laminat in talne obloge', 'floor'),
     ('obnova-fug-in-silikona', 'Obnova fug in silikona', 'drop'),
     ('odmasevanje-odtokov', 'Odmaševanje odtokov', 'drain'),
+    ('ciscenje-kanalizacije', 'Čiščenje kanalizacije', 'drain'),
     ('ciscenje-bojlerja', 'Čiščenje bojlerja in anoda', 'boiler'),
     ('kopalniska-oprema', 'Kopalniška oprema', 'mirror'),
     ('pleskanje-in-kitanje', 'Pleskanje in kitanje', 'roller'),
@@ -79,6 +80,14 @@ REFS = [('reference', 'Moja dela'), ('reference/prenova-lesenega-vikenda', 'Pren
         ('reference/zamasen-preliv-greznice', 'Zamašen preliv greznice'),
         ('reference/dostop-do-greznice-pod-tlakovci', 'Greznica pod tlakovci'),
         ('reference/zlomljena-mrezica-na-pipi', 'Zlomljena mrežica na pipi')]
+NO_TILE = {'ciscenje-kanalizacije'}  # na domači strani brez ploščice (mreža 15 storitev + cena); povezava je v razdelku »Kje delam«
+# Kanalizacija (Sebastjan 11. 12. 2026): do 60 km od Pernice; od 30 do 60 km samo delo z oceno vsaj 4 ure ali z drugo stranko v bližini isti dan
+KANAL_KM = 60
+KANAL_KRAJI = ['Gornja Radgona', 'Radenci', 'Murska Sobota', 'Ljutomer', 'Ormož', 'Slovenske Konjice', 'Radlje ob Dravi']
+GUIDES = [('ciscenje-kanalizacije/smrad-iz-kanalizacije', 'Smrad iz kanalizacije'),
+          ('ciscenje-kanalizacije/mascoba-v-kanalizaciji', 'Maščoba v kanalizaciji'),
+          ('ciscenje-kanalizacije/pregled-s-kamero', 'Pregled s kamero'),
+          ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek')]
 NAV = [('/#storitve', 'Storitve'), ('/reference/', 'Moja dela'), ('/cenik/', 'Cenik'), ('/o-meni/', 'O meni'), ('/ocena/', 'Ocenite me'), ('/kontakt/', 'Kontakt')]
 
 PHOTOS = json.loads((ROOT / 'photos.json').read_text(encoding='utf-8'))
@@ -166,8 +175,17 @@ def versioned(body):
     return re.sub(r'(/static/[\w./-]+)\?v=\{\{V\}\}', lambda m: f'{m.group(1)}?v={asset_v(m.group(1))}', body)
 
 
+def video_cards_html(ids):
+    xs = [x for i in ids.split(',') for x in VIDEOS if x['key'] == i.strip()]
+    return ('<ul class="list-cards video-cards">' + ''.join(
+        f'<li><a href="{x["watch"]}"><img src="{video_thumb(x["v"])}" alt="" width="480" height="360" loading="lazy">'
+        f'<strong>{esc(x["v"]["name"])}</strong><span>Video, {yt_time(x["v"]["seconds"])} · {sl_date(iso_dt(x["v"]["upload_date"])[:10])}</span></a></li>'
+        for x in xs) + '</ul>') if xs else ''
+
+
 def expand(body):
     body = versioned(body)
+    body = re.sub(r'\{\{VIDEOKARTICE:([\w,-]+)\}\}', lambda m: video_cards_html(m.group(1)), body)
     body = re.sub(r'\{\{GALERIJA:([\w-]+)\}\}', lambda m: gallery(m.group(1)), body)
     body = re.sub(r'\{\{FOTO:([\w-]+)\}\}', lambda m: figure(m.group(1), '(max-width: 640px) 100vw, 420px', 'ph ph-single'), body)
     return body.replace('{{PORTRET}}', portrait()).replace('{{V}}', TODAY)
@@ -473,7 +491,7 @@ def business_ld():
         'vatID': 'SI' + BIZ['ds'],
         'identifier': {'@type': 'PropertyValue', 'propertyID': 'Matična številka (AJPES)', 'value': BIZ['ms']},
         'description': 'Hišni mojster za Maribor, Lenart, Ptuj in Slovensko Bistrico z okolico. En mojster namesto desetih: več drobnih popravil v enem obisku. Keramika, laminat in talne obloge, '
-                       'fuge in silikon, odtoki, kopalniška oprema, pleskanje in kitanje, priklop aparatov, montaža TV in polic, '
+                       'fuge in silikon, odtoki, čiščenje kanalizacije in pregled s kamero (do 60 km od Pernice), kopalniška oprema, pleskanje in kitanje, priklop aparatov, montaža TV in polic, '
                        'modemi in pametni termostati, vrata in okna, tesarska dela in pohištvo, manjše selitve in prenosi, pomoč kot druga roka, košnja, obrezovanje žive meje in urejanje okolice. '
                        '35 € na uro, prevoz vključen; prva ura se obračuna v celoti, nato na minuto natančno; '
                        'če okvare ne more odpraviti (tudi če dela ni mogoče dobiti ali gre za delo z obrtnim dovoljenjem), stranka ne plača nič; če se stranka odloči, da popravila, ki je mogoče, ne nadaljuje, ali ne želi kupiti potrebnega dela, plača porabljeni čas. Plačilo z gotovino na mestu. '
@@ -721,6 +739,14 @@ def buy_box(slug):
     return f'<aside class="buy-box"><h2>Kaj kupiti pred mojim prihodom</h2><p>Material kupite sami, po ceni iz trgovine. Tu je zapisano, kaj točno in koliko:</p><ul>{items}</ul></aside>'
 
 
+def service_area(slug):
+    cities = [{'@type': 'City', 'name': c} for c in CITIES]
+    if slug != 'ciscenje-kanalizacije':
+        return cities
+    return [{'@type': 'GeoCircle', 'geoMidpoint': {'@type': 'GeoCoordinates', 'latitude': BIZ['geo'][0], 'longitude': BIZ['geo'][1]},
+             'geoRadius': KANAL_KM * 1000, 'description': f'Do {KANAL_KM} km od Pernice pri Mariboru'}] + cities + [{'@type': 'City', 'name': c} for c in KANAL_KRAJI]
+
+
 def inner(meta, body, slug, crumbs):
     body = expand(body)
     for i, v in enumerate(video_list(meta)):
@@ -764,14 +790,16 @@ def inner(meta, body, slug, crumbs):
                    'datePublished': meta['published'], 'dateModified': meta['modified'], 'mainEntityOfPage': {'@id': f'{SITE}/{slug}/#stran'},
                    'about': [{'@type': 'Service', 'name': dict((x[0], x[1]) for x in SERVICES)[sl], 'url': f'{SITE}/{sl}/',
                               'provider': {'@id': BIZ_ID}} for sl in meta.get('about', [])],
-                   'image': [SITE + img_url(sl, 1600) for sl in _used]})
+                   'image': [SITE + img_url(sl, 1600) for sl in _used] or [f'https://i.ytimg.com/vi/{i}/hqdefault.jpg' for i in re.findall(r'i\.ytimg\.com/vi/([\w-]+)/', body)]})
+        if not ld[-1]['image']:
+            del ld[-1]['image']
         vids = [{'@id': x['@id']} for x in vlds if x]
         if vids:
             ld[-1]['video'] = vids[0] if len(vids) == 1 else vids
     if meta.get('kind') == 'service':
         ld.append({'@type': 'Service', '@id': f'{SITE}/{slug}/#storitev', 'name': meta['crumb'], 'serviceType': meta['crumb'],
                    'description': meta['description'], 'url': f'{SITE}/{slug}/',
-                   'provider': {'@id': BIZ_ID}, 'areaServed': [{'@type': 'City', 'name': c} for c in CITIES], 'audience': AUDIENCE,
+                   'provider': {'@id': BIZ_ID}, 'areaServed': service_area(slug), 'audience': AUDIENCE,
                    'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': '35', 'priceSpecification': hour_price(),
                               'acceptedPaymentMethod': 'http://purl.org/goodrelations/v1#Cash', 'seller': {'@id': BIZ_ID}}})
     return main, ld
@@ -779,7 +807,7 @@ def inner(meta, body, slug, crumbs):
 
 def home_main(body):
     body = expand(body)
-    tiles = ''.join(f'<li><a href="/{s}/">{ICONS[i]}<span>{t}</span></a></li>' for s, t, i in SERVICES)
+    tiles = ''.join(f'<li><a href="/{s}/">{ICONS[i]}<span>{t}</span></a></li>' for s, t, i in SERVICES if s not in NO_TILE)
     # 15 storitev + cena, nato »Vprašajte« čez celo vrsto: polna mreža pri 4, 3 (cena skrita) in 2 stolpcih
     tiles += '<li><div class="tile-note"><b>35 €/h</b>Prevoz vključen</div></li>'
     tiles += '<li class="tile-ask-row"><a href="/kontakt/" class="tile-ask"><svg viewBox="0 0 24 24" ' + S + '><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.5V14"/><path d="M12 17.5h.01"/></svg><span>Česa ni na seznamu? Vprašajte</span></a></li>'
@@ -933,6 +961,7 @@ def llms_txt(urls):
 - Brez predplačila: delo se plača ob koncu; brez dodatkov k urni postavki; pred dodatnim delom vpraša za soglasje; za vsako delo izda račun (popusta za delo brez računa ni); dela sam (plača se ena oseba).
 - Okvirno oceno časa stranka dobi vnaprej po opisu ali fotografiji. Material kupi stranka; Sebastjan vnaprej svetuje, kaj kupiti (brez pribitka na material).
 - Za odtoke in kanalizacijo okoli hiše uporablja kanalizacijsko kamero z metrskimi oznakami in visokotlačni čistilec: najde mesto zamašitve ali poškodbe cevi (npr. preliv greznice, cev do iztoka) brez prekopavanja vrta. Praznjenja greznic ne opravlja (to je naloga komunale). Primer: {SITE}/reference/zamasen-preliv-greznice/
+- Čiščenje kanalizacije ({SITE}/ciscenje-kanalizacije/): glavni vod hiše od jaška ali čistilne odprtine, do 30 m. Trije koraki: pregled s kanalizacijsko kamero, spirala, visokotlačni čistilec (Kärcher K 5, do 145 bar, 500 l/h; vodo lahko sesa tudi iz posode) s cevjo s šobami. Pri hiši z jaškom delo navadno traja 3 do 4 ure (primer: 3,5 ure = 122,50 €). Kamera ima metrske oznake na kablu, sprejemnika za določanje globine nima. Za čiščenje kanalizacije pride do {KANAL_KM} km od Pernice (npr. {', '.join(KANAL_KRAJI)}); zunaj običajnega območja (Maribor z okolico, Slovenske gorice, Ptuj, Slovenska Bistrica) pride, ko delo po videu oceni na vsaj 4 ure ali ko ima isti dan v bližini še eno delo. Prevoz je vedno vključen. Kanalizacijski priključek do zadnjega revizijskega jaška pred stavbo je last lastnika stavbe, ki ga mora tudi vzdrževati; javno kanalizacijo vzdržuje njen upravljavec. V blokih očisti odtoke v stanovanju; skupno kanalizacijo naroči upravnik (za podjetja ne dela).
 - Na željo stranke ves čas dela snema z akcijsko kamero na prsih (dokaz za stranko in zanj, da med delom nič ne izgine); posnetek hrani 30 dni, na zahtevo stranka dobi kopijo. Za YouTube uporabi del posnetka samo s posebnim dovoljenjem stranke, ki ni pogoj za snemanje: le kader dela, brez ljudi in drugih prostorov, stranka ga vidi pred objavo. Podrobno: {SITE}/zasebnost/#snemanje
 - Ne pije alkohola in ne kadi; delovišče zapusti čisto in urejeno; med delom je telefon tiho (čas plača stranka); je odgovorno odškodninsko zavarovan.
 - Pokvarjen pogon okovja oken in balkonskih vrat (gonilka preskakuje, kljuka se ne obrne, okno ali vrata se ne zaprejo): pogon naroči Sebastjan (posebni del) po podatkih, ki mu jih stranka pošlje pred obiskom na {BIZ["email"]} ali prek obrazca: 4 fotografije (napis na kovinski letvi ob kljuki, cel rob krila z zapahi, kljuka in ključavnica, okvir na strani kljuke), mere (višina in širina krila, višina kljuke od spodnjega roba krila, odmik kljuke od kovinske letve v mm) in kratek video z zvokom. Navodila s skicami: {SITE}/popravilo-vrat-in-oken/#fotografije
@@ -958,6 +987,7 @@ def llms_txt(urls):
 
 ## Območje
 {ar}
+- [Čiščenje kanalizacije]({SITE}/ciscenje-kanalizacije/): do {KANAL_KM} km od Pernice, tudi {', '.join(KANAL_KRAJI)}
 
 ## Reference
 - [Moja dela]({SITE}/reference/): fotografije opravljenih del po storitvah
@@ -980,7 +1010,7 @@ def llms_txt(urls):
 - [Pregled odzračevalne cevi kanalizacije]({SITE}/odmasevanje-odtokov/#pregled-odzracevalne-cevi): video na YouTubu (12 min, https://youtu.be/WEBhGqdnmY8); z endoskopsko kamero (7 m kabla, samo za suhe cevi) sem v zadnjem kolenu odzračevalne cevi v zemlji našel vodo, kjer bi moralo biti suho – odboj luči in mokra konica kamere; možna vzroka: posedeno koleno ali jez iz usedlin pri drugem odtoku; naslednji korak je pregled s kanalizacijsko kamero iz jaška
 - [Smrad iz kanalizacije: kamera najde maščobo v cevi]({SITE}/odmasevanje-odtokov/#ciscenje-kanalizacije-mascoba): 2. del, video na YouTubu (16 min, https://youtu.be/TT3RWlPeZWA); s kanalizacijsko kamero (30 m kabla) sem v 13 m dolgem glavnem vodu dolge hiše (20 m, manjši naklon) našel jez iz maščobe in ostankov hrane pri priključku kuhinje, ki je zalil tudi odzračevalno cev; koleno ni posedlo, izkop ni potreben; cev prebita s spiralo, sledi visokotlačno čiščenje
 
-{videos_llms()}{lists_llms()}## Ostalo
+{guides_llms(m)}{videos_llms()}{lists_llms()}## Ostalo
 - [Cenik]({SITE}/cenik/): urna postavka in kako se obračuna
 - [Priprava na obisk]({SITE}/pred-obiskom/): kako stranka prihrani čas in denar (material, prostor, dostop, drobna popravila)
 - [O meni]({SITE}/o-meni/): kdo je Sebastjan Stjepanović
@@ -1179,6 +1209,17 @@ def main():
         write(f'/{slug}/', page(meta, m, f'/{slug}/', ld))
         urls.append((f'/{slug}/', '0.8', meta['modified'], meta))
 
+    for slug, title in GUIDES:
+        reset_used()
+        meta, body = read(slug.replace('/', '__'))
+        if meta is None: continue
+        meta.setdefault('crumb', title)
+        meta['kind'] = 'article'
+        meta['published'], meta['modified'] = git_dates(slug.replace('/', '__'))
+        m, ld = inner(meta, body, slug, [('/ciscenje-kanalizacije/', 'Čiščenje kanalizacije')])
+        write(f'/{slug}/', page(meta, m, f'/{slug}/', ld))
+        urls.append((f'/{slug}/', '0.8', meta['modified'], meta))
+
     video_pages(urls)
 
     ls = lists_visible()
@@ -1280,6 +1321,13 @@ def video_pages(urls):
         {'@type': 'ListItem', 'position': i, 'url': SITE + x['watch'], 'name': x['v']['name']} for i, x in enumerate(VIDEOS, 1)]})
     write(VIDEO_HUB, page(hub, m, VIDEO_HUB, ld))
     urls.append((VIDEO_HUB, '0.7', hub['modified'], hub))
+
+
+def guides_llms(m):
+    gs = [(s, m[f'/{s}/']) for s, _ in GUIDES if f'/{s}/' in m]
+    if not gs:
+        return ''
+    return '## Vodniki: kanalizacija\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in gs) + '\n'
 
 
 def videos_llms():

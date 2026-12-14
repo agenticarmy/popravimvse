@@ -6,7 +6,8 @@ Stalno navodilo lastnika (Sebastjan Stjepanović): vsaka sprememba strani mora o
 Postopek:
 1. Uredi `content/*.html` (JSON glava: title ≤ 65 znakov, description 70–160 znakov, h1, lead, crumb) ali `build.py`.
 2. Nova poslovna dejstva (cena, plačilo, publika, območje) vnesi povsod: vsebina, FAQ (`<details>` → FAQPage), JSON-LD v `build.py` (business_ld, hour_price, Service), `llms.txt` (Ključna dejstva). Brez protislovij med stranmi.
-3. `python3 build.py`, nato preveri: vsi JSON-LD bloki se parsajo, dolžine meta, sitemap, 301 v `root/.htaccess` za odstranjene strani.
+3. Pred gradnjo `git fetch --depth=2000 origin main` in preveri `git rev-parse --is-shallow-repository` = false: plitev klon da napačne datume (sitemap lastmod, datePublished/dateModified – 14. 12. 2026 je 26 strani v živo kazalo 28. 10. namesto 25.–27. 10.).
+   `python3 build.py`, nato preveri: vsi JSON-LD bloki se parsajo, dolžine meta, sitemap, 301 v `root/.htaccess` za odstranjene strani.
    Če build izpiše »pisava nima znakov«, zaženi `python3 tools/pisava.py` (podmnožica Archivo iz `fonts-src/`) in build znova.
    Zgodbe (`content/reference__*.html`) se samodejno pokažejo na straneh storitev iz `about` (ožje: `primer_za`), če jih vsebina še ne povezuje.
    Mobilno preveri pri 320, 360 in 412 px: brez vodoravnega drsenja (mreže z `minmax(0, 1fr)`).

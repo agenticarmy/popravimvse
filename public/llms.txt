@@ -117,7 +117,7 @@
 - [Robotska kosilnica se ne zakoplje več – mreža čez kolesnice (2. del)](https://popravimvse.si/video/robotska-kosilnica-se-ne-zakoplje-vec-mreza-cez-kolesnice-2-del/): 14:39, https://youtu.be/nnKltgmSdh8; storitev: https://popravimvse.si/kosnja-in-urejanje-okolice/
 - [Robotska kosilnica se zakoplje v kolesnice – vzrok in načrt (1. del)](https://popravimvse.si/video/robotska-kosilnica-se-zakoplje-v-kolesnice-vzrok-in-nacrt-1-del/): 6:47, https://youtu.be/4AGaFRrJJFc; storitev: https://popravimvse.si/kosnja-in-urejanje-okolice/
 - [Fuga ob tušu odpada? Tako jo zaščitim, da se do popravila posuši](https://popravimvse.si/video/fuga-ob-tusu-odpada-tako-jo-zascitim-da-se-do-popravila-posusi/): 13:04, https://youtu.be/zJiNR3F8qaY; storitev: https://popravimvse.si/obnova-fug-in-silikona/
-- [Smrdi iz tuš kanalete? Najpogostejši vzrok in kako ga odpravim](https://popravimvse.si/reference/smrad-iz-tus-kanalete/): 14:57, https://youtu.be/DNtkLge0jFk; storitev: https://popravimvse.si/reference/smrad-iz-tus-kanalete/
+- [Smrad iz odtoka v tušu? Najpogostejši vzrok pri tuš kanaleti](https://popravimvse.si/reference/smrad-iz-tus-kanalete/): 14:57, https://youtu.be/DNtkLge0jFk; storitev: https://popravimvse.si/reference/smrad-iz-tus-kanalete/
 
 ## Kaj kupiti (seznami materiala)
 Material kupi stranka po Sebastjanovem nasvetu. Pri postavkah so povezave na najcenejši ustrezen izdelek v Bauhausu, OBI-ju in Merkurju (brez cen, polje kje_kupiti). Strojno berljivo: https://popravimvse.si/seznami.json

@@ -87,7 +87,9 @@ KANAL_KRAJI = ['Gornja Radgona', 'Radenci', 'Murska Sobota', 'Ljutomer', 'Ormož
 GUIDES = [('ciscenje-kanalizacije/smrad-iz-kanalizacije', 'Smrad iz kanalizacije'),
           ('ciscenje-kanalizacije/mascoba-v-kanalizaciji', 'Maščoba v kanalizaciji'),
           ('ciscenje-kanalizacije/pregled-s-kamero', 'Pregled s kamero'),
-          ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek')]
+          ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek'),
+          ('popravilo-vrat-in-oken/okno-se-tezko-zapira', 'Okno se težko zapira')]
+GUIDE_PARENTS = {'ciscenje-kanalizacije': 'Čiščenje kanalizacije', 'popravilo-vrat-in-oken': 'Vrata in okna'}
 NAV = [('/#storitve', 'Storitve'), ('/reference/', 'Moja dela'), ('/cenik/', 'Cenik'), ('/o-meni/', 'O meni'), ('/ocena/', 'Ocenite me'), ('/kontakt/', 'Kontakt')]
 
 PHOTOS = json.loads((ROOT / 'photos.json').read_text(encoding='utf-8'))
@@ -1007,6 +1009,7 @@ def llms_txt(urls):
 - [Kako zatesniti stara lesena vrata]({SITE}/popravilo-vrat-in-oken/#tesnjenje-lesenih-vrat): video na YouTubu (9 min, https://youtu.be/co3bghLO7u8) in Short (1 min, https://www.youtube.com/shorts/bsa5QNukF6Q), 2. del; lesenih vrat ne tesnite kot PVC (les poleti nabrekne, krila se zvijajo); možnosti: gobasto tesnilo ≥1 cm (stisne se na 1 mm, samo črno ali rumenkasto), dve vrsti tankega belega tesnila z ovalom z zamikom (zunaj/znotraj), utor z rezkarjem v delavnici (najdražje, tega ne izvajam); pred lepljenjem izopropanol ali industrijski špirit; krtača ob pragu podaljša pot zraka; ocena ~50 % manj toplotnih izgub; večino lahko stranka naredi sama
 - [Kljuka PVC vrat odpovedala: menjava pogonskega mehanizma]({SITE}/popravilo-vrat-in-oken/#kljuka-pvc-vrat): video na YouTubu (16 min, https://youtu.be/-memlnMLWIk) in Short (1 min, https://www.youtube.com/shorts/nKaO9LRucnc), 1. del, Maribor, objavljen z dovoljenjem stranke; kljuka PVC balkonskih vrat je šla vse težje in odpovedala; vzrok: okovje nikoli podmazano, pogonski mehanizem ob vgradnji ni bil zakovičen; pogonski mehanizem naročim po fotografijah (brez pribitka, stranka dobi originalni račun); če je ostalo okovje v redu, zamenjam samo mehanizem (celo okovje je nekajkrat dražje); pred odvijačenjem fotografirajte okovje; ne z akumulatorskim vijačnikom (navoji se pokvarijo); nov mehanizem zakovičim na tleh (dva, trije udarci); zaščitna zatiča se pri prvem odpiranju zlomita; okovje 1× na leto podmažite z brezkislinskim silikonskim oljem
 - [Nova kljuka in nastavitev balkonskih vrat (2. del)]({SITE}/popravilo-vrat-in-oken/#nastavitev-balkonskih-vrat): video na YouTubu (17 min, https://youtu.be/YMZgY5j6dR4) in Short (1 min, https://www.youtube.com/shorts/OfQf2ucCtgM), 2. del; kljuka za balkonska vrata je standardno 35 mm; okovje privijačim najprej rahlo, nato zategnem, spodnji vijak je kritičen; vrata, ki drgnejo ob tla, dvignem z imbus ključem (tu 4 mm), nastavljena so, ko so šivi krila in podboja poravnani; prenizke zatiče prilagodim (tu sidra pobrušena, +15 min s soglasjem stranke); kljuka stoji rahlo poševno zaradi obrabljenih zob okovja – trajna rešitev je novo stransko vodilo okovja (dodaten strošek)
+- [Okno se težko zapira: servis PVC oken]({SITE}/popravilo-vrat-in-oken/okno-se-tezko-zapira/): vodnik in video na YouTubu (12 min, https://youtu.be/roE6LZOo8NU), objavljen z dovoljenjem stranke; test z listom A4 (pravilno zaprto okno list izpusti z rahlim uporom); okno ne sme iti na trdo (uniči se gonilni mehanizem ročke); zatiči z zimskega/jesenskega na poletni način (manjši rob navzven); povešeno krilo dvignem z imbus ključem v smeri urinega kazalca, po pol obrata; pri dvokrilnem oknu brez šiva primerjam višino s sosednjim krilom; tovarniško mazivo je svetlo, na osnovi litija; črna mast = premalo maziva (opilki) ali grafit; WD-40 ni mazivo; pri težkih troslojnih oknih močno obremenjene dele (zatiči, gobice) namažem z drobno količino specialne litijeve masti, letvice s silikonskim sprejem, običajno okovje z redkim silikonskim oljem; okovja ne čistite s čistili (glicerin), gume z rahlo milnico in nato silikon
 - [Lesni črv v ostrešju]({SITE}/tesarska-dela/#lesni-crv): video na YouTubu (15 min, https://youtu.be/SuDt8IjyyzE) in Short (1 min, https://www.youtube.com/shorts/UTU5E03qbrk); lesni črv so ličinke lesnih hroščev, v ostrešjih najpogosteje hišni kozliček (žre beljavo pod lubjem), v pohištvu navadni trdoglavec; znak je lesna moka, ponoči hrustanje. Pred izdelavo mansarde: najbolj napaden tram oklestim, poševno zvrtam luknje na vsakih 20 cm (ne skozi tram, ne v sidra), dvakrat vbrizgam sredstvo za zaščito lesa (vmes 15–20 minut), ostale tramove stranka premaže sama; popolna sanacija vseh tramov ni potrebna; sredstvo kupi stranka
 - [Smrad iz tuš kanalete]({SITE}/reference/smrad-iz-tus-kanalete/): video na YouTubu (15 min, https://youtu.be/DNtkLge0jFk) in fotografije pred/po; vzrok je bila privzdignjena smradna zapora, ki ni tesnila, zato je voda odtekla in smrad iz kanalizacije je prihajal v kopalnico; očiščeno, tesnilo ovito s teflonom, preizkušeno z vodo
 - [Pregled odzračevalne cevi kanalizacije]({SITE}/odmasevanje-odtokov/#pregled-odzracevalne-cevi): video na YouTubu (12 min, https://youtu.be/WEBhGqdnmY8); z endoskopsko kamero (7 m kabla, samo za suhe cevi) sem v zadnjem kolenu odzračevalne cevi v zemlji našel vodo, kjer bi moralo biti suho – odboj luči in mokra konica kamere; možna vzroka: posedeno koleno ali jez iz usedlin pri drugem odtoku; naslednji korak je pregled s kanalizacijsko kamero iz jaška
@@ -1218,7 +1221,8 @@ def main():
         meta.setdefault('crumb', title)
         meta['kind'] = 'article'
         meta['published'], meta['modified'] = git_dates(slug.replace('/', '__'))
-        m, ld = inner(meta, body, slug, [('/ciscenje-kanalizacije/', 'Čiščenje kanalizacije')])
+        parent = slug.split('/')[0]
+        m, ld = inner(meta, body, slug, [(f'/{parent}/', GUIDE_PARENTS[parent])])
         write(f'/{slug}/', page(meta, m, f'/{slug}/', ld))
         urls.append((f'/{slug}/', '0.8', meta['modified'], meta))
 
@@ -1329,7 +1333,12 @@ def guides_llms(m):
     gs = [(s, m[f'/{s}/']) for s, _ in GUIDES if f'/{s}/' in m]
     if not gs:
         return ''
-    return '## Vodniki: kanalizacija\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in gs) + '\n'
+    out = ''
+    for parent, label in (('ciscenje-kanalizacije', 'kanalizacija'), ('popravilo-vrat-in-oken', 'okna in vrata')):
+        sub = [(s, g) for s, g in gs if s.startswith(parent + '/')]
+        if sub:
+            out += f'## Vodniki: {label}\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in sub) + '\n'
+    return out
 
 
 def videos_llms():

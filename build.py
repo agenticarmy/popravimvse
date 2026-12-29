@@ -88,7 +88,8 @@ GUIDES = [('ciscenje-kanalizacije/smrad-iz-kanalizacije', 'Smrad iz kanalizacije
           ('ciscenje-kanalizacije/mascoba-v-kanalizaciji', 'Maščoba v kanalizaciji'),
           ('ciscenje-kanalizacije/pregled-s-kamero', 'Pregled s kamero'),
           ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek'),
-          ('popravilo-vrat-in-oken/okovje-winkhaus', 'Okovje Winkhaus')]
+          ('popravilo-vrat-in-oken/okovje-winkhaus', 'Okovje Winkhaus'),
+          ('popravilo-vrat-in-oken/proizvajalci', 'Proizvajalci in monterji oken in vrat')]
 GUIDE_PARENTS = {'ciscenje-kanalizacije': 'Čiščenje kanalizacije', 'popravilo-vrat-in-oken': 'Vrata in okna'}
 NAV = [('/#storitve', 'Storitve'), ('/reference/', 'Moja dela'), ('/cenik/', 'Cenik'), ('/o-meni/', 'O meni'), ('/ocena/', 'Ocenite me'), ('/kontakt/', 'Kontakt')]
 
@@ -967,6 +968,7 @@ def llms_txt(urls):
 - Na željo stranke ves čas dela snema z akcijsko kamero na prsih (dokaz za stranko in zanj, da med delom nič ne izgine); posnetek hrani 30 dni, na zahtevo stranka dobi kopijo. Za YouTube uporabi del posnetka samo s posebnim dovoljenjem stranke, ki ni pogoj za snemanje: le kader dela, brez ljudi in drugih prostorov, stranka ga vidi pred objavo. Podrobno: {SITE}/zasebnost/#snemanje
 - Ne pije alkohola in ne kadi; delovišče zapusti čisto in urejeno; med delom je telefon tiho (čas plača stranka); je odgovorno odškodninsko zavarovan.
 - Servis oken in vrat vseh proizvajalcev ({SITE}/popravilo-vrat-in-oken/#proizvajalci), slovenskih in tujih, tudi avstrijskih in nemških: npr. AJM, M Sora, Jelovica, Inles, Internorm, Josko, Actual, Gaulhofer, Schüco, Weru; okna s profili Rehau, Veka, Salamander, Aluplast, Kömmerling, Gealan; strešna okna Velux, Roto, Fakro; vrata Pirnar, Inotherm, LIP Bled, KLI Logatec; okovje Roto, Winkhaus, Maco, Siegenia, GU, GEZE. Najpogostejše okovje v njegovi praksi je Winkhaus (približno 9 od 10 PVC oken in balkonskih vrat); kako prebrati napis na letvi (GAK, GAM, GRK, FFH, G, D) in koliko stane menjava gonilke: {SITE}/popravilo-vrat-in-oken/okovje-winkhaus/. Sebastjan je neodvisni serviser, ni pooblaščeni serviser nobenega proizvajalca in z njimi ni poslovno povezan. Če je okno v garanciji, naj stranka najprej pokliče proizvajalca ali monterja. Pri vhodnih vratih z elektroniko (prstni odtis, motorna ključavnica) uredi samo mehanski del.
+- Seznam proizvajalcev in monterjev ({SITE}/popravilo-vrat-in-oken/proizvajalci/): {len(imenik_rows())} slovenskih proizvajalcev, monterjev in prodajalcev oken in vrat iz poslovnega registra in javnih seznamov (tudi izvajalci vgradnje oken s seznama Eko sklada, trgovine z vgradnjo (Merkur), trgovine z okni (Bauhaus, OBI) in podjetja za montažne hiše), tudi tisti, ki ne poslujejo več (stanje, leto vpisa in izbrisa). Stranke navadno poznajo monterja z računa, ne proizvajalca; za servis oznaka proizvajalca ni potrebna, deli se naročijo po napisu na okovju. Garancija za okno ali za montažo (#garancija): če je bila vgradnja del nakupa in jo je izvedla trgovina, je napaka vgradnje napaka okna (ZVPot-1, 76. člen); če je okno iz trgovine vgradil drug monter, za okno odgovarja trgovina, za vgradnjo monter; prodajalec odgovarja za napake, ki se pokažejo v dveh letih od dobave. Bauhaus in OBI na svojih straneh vgradnje oken ne ponujata (29. 12. 2026). Sebastjan z nobenim ni povezan in ni njihov pooblaščeni serviser; okna servisira ne glede na to, ali podjetje še posluje.
 - Pokvarjen pogon okovja oken in balkonskih vrat (gonilka preskakuje, kljuka se ne obrne, okno ali vrata se ne zaprejo): pogon naroči Sebastjan (posebni del) po podatkih, ki mu jih stranka pošlje pred obiskom na {BIZ["email"]} ali prek obrazca: 4 fotografije (napis na kovinski letvi ob kljuki, cel rob krila z zapahi, kljuka in ključavnica, okvir na strani kljuke), mere (višina in širina krila, višina kljuke od spodnjega roba krila, odmik kljuke od kovinske letve v mm) in kratek video z zvokom. Navodila s skicami: {SITE}/popravilo-vrat-in-oken/#fotografije
 - Čiščenje električnega bojlerja: bojler izprazni, odstrani vodni kamen ter zamenja magnezijevo anodo in tesnilo prirobnice. Anodo in tesnilo naroči sam (posebni deli) po štirih fotografijah, ki mu jih stranka pošlje pred obiskom na {BIZ["email"]}; bojlerja stranki ni treba prazniti. Navodila za fotografije: {SITE}/ciscenje-bojlerja/#fotografije
 - Ne izvaja (regulirane dejavnosti z obrtnim dovoljenjem): del na električni, vodovodni in plinski napeljavi (luči, vtičnice, pipe, priklop in menjava bojlerja), betoniranja, ometov in novih predelnih sten; prav tako ne polaga tlakovcev.
@@ -1224,7 +1226,11 @@ def main():
         meta['kind'] = 'article'
         meta['published'], meta['modified'] = git_dates(slug.replace('/', '__'))
         parent = slug.split('/')[0]
+        if '{{IMENIK}}' in body:
+            body = body.replace('{{IMENIK}}', imenik_html())
         m, ld = inner(meta, body, slug, [(f'/{parent}/', GUIDE_PARENTS[parent])])
+        if '<table class="walls imenik"' in m:
+            ld.append(imenik_ld())
         write(f'/{slug}/', page(meta, m, f'/{slug}/', ld))
         urls.append((f'/{slug}/', '0.8', meta['modified'], meta))
 
@@ -1341,6 +1347,44 @@ def guides_llms(m):
         if sub:
             out += f'## Vodniki: {label}\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in sub) + '\n'
     return out
+
+
+def imenik_rows():
+    import json as _j
+    f = ROOT / 'content' / 'proizvajalci-oken.json'
+    return _j.loads(f.read_text(encoding='utf-8')) if f.exists() else []
+
+
+IMENIK_REGIJE = ['podravje', 'koroska', 'pomurje', 'savinjska', 'posavje', 'dolenjska', 'zasavje', 'osrednja', 'gorenjska', 'notranjska', 'jugovzhodna', 'goriska', 'obala-kras', 'drugo']
+
+
+def imenik_html():
+    rows = imenik_rows()
+    by = {}
+    for r in rows:
+        by.setdefault(r['regija'], []).append(r)
+    reg = [k for k in IMENIK_REGIJE if k in by]
+    nav = ' · '.join(f'<a href="#{k}">{by[k][0]["regija_ime"].split(":")[0]}</a> ({len(by[k])})' for k in reg)
+    out = [f'<p class="imenik-nav">{nav}</p>']
+    for k in reg:
+        rs = sorted(by[k], key=lambda r: r['ime'].upper())
+        trs = ''.join(f'<tr><th scope="row">{esc(r["ime"])}</th><td data-label="Kraj">{esc(r["kraj"]) or "–"}</td><td data-label="Vrsta">{esc(r["vrsta"])}</td><td data-label="Stanje">{esc(r["status"])}</td></tr>' for r in rs)
+        out.append(f'<h3 id="{k}">{esc(by[k][0]["regija_ime"])}</h3>\n<div class="table-wrap">\n<table class="walls imenik">\n<thead><tr><th scope="col">Podjetje</th><th scope="col">Kraj</th><th scope="col">Vrsta</th><th scope="col">Stanje</th></tr></thead>\n<tbody>{trs}</tbody>\n</table>\n</div>')
+    return '\n'.join(out)
+
+
+def imenik_ld():
+    items = []
+    for i, r in enumerate(sorted(imenik_rows(), key=lambda r: r['ime'].upper()), 1):
+        org = {'@type': 'Organization', 'name': r['ime'], 'address': {'@type': 'PostalAddress', 'addressCountry': 'SI'}}
+        if r.get('kraj'):
+            org['address']['addressLocality'] = r['kraj']
+        if r.get('od'):
+            org['foundingDate'] = r['od']
+        if r.get('do') and not r.get('aktivno'):
+            org['dissolutionDate'] = r['do']
+        items.append({'@type': 'ListItem', 'position': i, 'item': org})
+    return {'@type': 'ItemList', 'name': 'Proizvajalci, monterji in prodajalci oken in vrat v Sloveniji', 'numberOfItems': len(items), 'itemListElement': items}
 
 
 def videos_llms():

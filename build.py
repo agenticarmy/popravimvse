@@ -87,7 +87,9 @@ KANAL_KRAJI = ['Gornja Radgona', 'Radenci', 'Murska Sobota', 'Ljutomer', 'Ormož
 GUIDES = [('ciscenje-kanalizacije/smrad-iz-kanalizacije', 'Smrad iz kanalizacije'),
           ('ciscenje-kanalizacije/mascoba-v-kanalizaciji', 'Maščoba v kanalizaciji'),
           ('ciscenje-kanalizacije/pregled-s-kamero', 'Pregled s kamero'),
-          ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek')]
+          ('ciscenje-kanalizacije/kanalizacijski-prikljucek', 'Kanalizacijski priključek'),
+          ('popravilo-vrat-in-oken/okovje-winkhaus', 'Okovje Winkhaus')]
+GUIDE_PARENTS = {'ciscenje-kanalizacije': 'Čiščenje kanalizacije', 'popravilo-vrat-in-oken': 'Vrata in okna'}
 NAV = [('/#storitve', 'Storitve'), ('/reference/', 'Moja dela'), ('/cenik/', 'Cenik'), ('/o-meni/', 'O meni'), ('/ocena/', 'Ocenite me'), ('/kontakt/', 'Kontakt')]
 
 PHOTOS = json.loads((ROOT / 'photos.json').read_text(encoding='utf-8'))
@@ -964,7 +966,7 @@ def llms_txt(urls):
 - Čiščenje kanalizacije ({SITE}/ciscenje-kanalizacije/): glavni vod hiše od jaška ali čistilne odprtine, do 30 m. Trije koraki: pregled s kanalizacijsko kamero, spirala, visokotlačni čistilec (Kärcher K 5, do 145 bar, 500 l/h; vodo lahko sesa tudi iz posode) s cevjo s šobami. Pri hiši z jaškom delo navadno traja 3 do 4 ure (primer: 3,5 ure = 122,50 €). Kanalizacijska kamera ima 50 m kabla z metrskimi oznakami in pregled posname; kopijo posnetka stranka dobi na željo. Sprejemnika za določanje globine nima. Za čiščenje kanalizacije pride do {KANAL_KM} km od Pernice (npr. {', '.join(KANAL_KRAJI)}); zunaj običajnega območja (Maribor z okolico, Slovenske gorice, Ptuj, Slovenska Bistrica) pride, ko delo po videu oceni na vsaj 4 ure ali ko ima isti dan v bližini še eno delo. Prevoz je vedno vključen. Kanalizacijski priključek do zadnjega revizijskega jaška pred stavbo je last lastnika stavbe, ki ga mora tudi vzdrževati; javno kanalizacijo vzdržuje njen upravljavec. V blokih očisti odtoke v stanovanju; skupno kanalizacijo naroči upravnik (za podjetja ne dela).
 - Na željo stranke ves čas dela snema z akcijsko kamero na prsih (dokaz za stranko in zanj, da med delom nič ne izgine); posnetek hrani 30 dni, na zahtevo stranka dobi kopijo. Za YouTube uporabi del posnetka samo s posebnim dovoljenjem stranke, ki ni pogoj za snemanje: le kader dela, brez ljudi in drugih prostorov, stranka ga vidi pred objavo. Podrobno: {SITE}/zasebnost/#snemanje
 - Ne pije alkohola in ne kadi; delovišče zapusti čisto in urejeno; med delom je telefon tiho (čas plača stranka); je odgovorno odškodninsko zavarovan.
-- Servis oken in vrat vseh proizvajalcev ({SITE}/popravilo-vrat-in-oken/#proizvajalci), slovenskih in tujih, tudi avstrijskih in nemških: npr. AJM, M Sora, Jelovica, Inles, Internorm, Josko, Actual, Gaulhofer, Schüco, Weru; okna s profili Rehau, Veka, Salamander, Aluplast, Kömmerling, Gealan; strešna okna Velux, Roto, Fakro; vrata Pirnar, Inotherm, LIP Bled, KLI Logatec; okovje Roto, Winkhaus, Maco, Siegenia, GU, GEZE. Sebastjan je neodvisni serviser, ni pooblaščeni serviser nobenega proizvajalca in z njimi ni poslovno povezan. Če je okno v garanciji, naj stranka najprej pokliče proizvajalca ali monterja. Pri vhodnih vratih z elektroniko (prstni odtis, motorna ključavnica) uredi samo mehanski del.
+- Servis oken in vrat vseh proizvajalcev ({SITE}/popravilo-vrat-in-oken/#proizvajalci), slovenskih in tujih, tudi avstrijskih in nemških: npr. AJM, M Sora, Jelovica, Inles, Internorm, Josko, Actual, Gaulhofer, Schüco, Weru; okna s profili Rehau, Veka, Salamander, Aluplast, Kömmerling, Gealan; strešna okna Velux, Roto, Fakro; vrata Pirnar, Inotherm, LIP Bled, KLI Logatec; okovje Roto, Winkhaus, Maco, Siegenia, GU, GEZE. Najpogostejše okovje v njegovi praksi je Winkhaus (približno 9 od 10 PVC oken in balkonskih vrat); kako prebrati napis na letvi (GAK, GAM, GRK, FFH, G, D) in koliko stane menjava gonilke: {SITE}/popravilo-vrat-in-oken/okovje-winkhaus/. Sebastjan je neodvisni serviser, ni pooblaščeni serviser nobenega proizvajalca in z njimi ni poslovno povezan. Če je okno v garanciji, naj stranka najprej pokliče proizvajalca ali monterja. Pri vhodnih vratih z elektroniko (prstni odtis, motorna ključavnica) uredi samo mehanski del.
 - Pokvarjen pogon okovja oken in balkonskih vrat (gonilka preskakuje, kljuka se ne obrne, okno ali vrata se ne zaprejo): pogon naroči Sebastjan (posebni del) po podatkih, ki mu jih stranka pošlje pred obiskom na {BIZ["email"]} ali prek obrazca: 4 fotografije (napis na kovinski letvi ob kljuki, cel rob krila z zapahi, kljuka in ključavnica, okvir na strani kljuke), mere (višina in širina krila, višina kljuke od spodnjega roba krila, odmik kljuke od kovinske letve v mm) in kratek video z zvokom. Navodila s skicami: {SITE}/popravilo-vrat-in-oken/#fotografije
 - Čiščenje električnega bojlerja: bojler izprazni, odstrani vodni kamen ter zamenja magnezijevo anodo in tesnilo prirobnice. Anodo in tesnilo naroči sam (posebni deli) po štirih fotografijah, ki mu jih stranka pošlje pred obiskom na {BIZ["email"]}; bojlerja stranki ni treba prazniti. Navodila za fotografije: {SITE}/ciscenje-bojlerja/#fotografije
 - Ne izvaja (regulirane dejavnosti z obrtnim dovoljenjem): del na električni, vodovodni in plinski napeljavi (luči, vtičnice, pipe, priklop in menjava bojlerja), betoniranja, ometov in novih predelnih sten; prav tako ne polaga tlakovcev.
@@ -1221,7 +1223,8 @@ def main():
         meta.setdefault('crumb', title)
         meta['kind'] = 'article'
         meta['published'], meta['modified'] = git_dates(slug.replace('/', '__'))
-        m, ld = inner(meta, body, slug, [('/ciscenje-kanalizacije/', 'Čiščenje kanalizacije')])
+        parent = slug.split('/')[0]
+        m, ld = inner(meta, body, slug, [(f'/{parent}/', GUIDE_PARENTS[parent])])
         write(f'/{slug}/', page(meta, m, f'/{slug}/', ld))
         urls.append((f'/{slug}/', '0.8', meta['modified'], meta))
 
@@ -1332,7 +1335,12 @@ def guides_llms(m):
     gs = [(s, m[f'/{s}/']) for s, _ in GUIDES if f'/{s}/' in m]
     if not gs:
         return ''
-    return '## Vodniki: kanalizacija\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in gs) + '\n'
+    out = ''
+    for parent, label in (('ciscenje-kanalizacije', 'kanalizacija'), ('popravilo-vrat-in-oken', 'okna in vrata')):
+        sub = [(s, g) for s, g in gs if s.startswith(parent + '/')]
+        if sub:
+            out += f'## Vodniki: {label}\n' + ''.join(f'- [{g["h1"]}]({SITE}/{s}/): {g["description"]}\n' for s, g in sub) + '\n'
+    return out
 
 
 def videos_llms():

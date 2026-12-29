@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" font-family="Archivo, Arial, Helvetica, sans-serif"><title>Primer napisa na kovinski letvi okovja: GAK.2225-2, G1050, FFH 1975-2225, z razlago petih oznak</title><rect width="760" height="440" fill="#F5F7F6"/>
+<text x="40" y="44" font-size="20" fill="#4B5A62">kovinska letev na robu krila (primer z balkonskih vrat)</text>
+<rect x="40" y="96" width="680" height="76" rx="6" fill="#DDE3E0" stroke="#16232B" stroke-width="4"/>
+<circle cx="72" cy="134" r="10" fill="#FFFFFF" stroke="#16232B" stroke-width="3"/><path d="M65 134 H79" stroke="#16232B" stroke-width="2.5"/>
+<circle cx="688" cy="134" r="10" fill="#FFFFFF" stroke="#16232B" stroke-width="3"/><path d="M681 134 H695" stroke="#16232B" stroke-width="2.5"/>
+<g fill="#F2C21B" opacity="0.6"><rect x="106" y="110" width="58" height="48" rx="4"/><rect x="174" y="110" width="73" height="48" rx="4"/><rect x="243" y="110" width="38" height="48" rx="4"/><rect x="308" y="110" width="91" height="48" rx="4"/><rect x="426" y="110" width="225" height="48" rx="4"/></g>
+<text x="110" y="144" font-family="'Courier New', Courier, monospace" font-size="28" font-weight="700" fill="#16232B" textLength="537.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">GAK.2225-2  G1050  FFH 1975-2225</text>
+<g fill="#1D6A58"><circle cx="135" cy="76" r="15"/><circle cx="211" cy="76" r="15"/><circle cx="262" cy="76" r="15"/><circle cx="354" cy="76" r="15"/><circle cx="538" cy="76" r="15"/></g>
+<g font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle"><text x="135" y="82">1</text><text x="211" y="82">2</text><text x="262" y="82">3</text><text x="354" y="82">4</text><text x="538" y="82">5</text></g>
+<g fill="#1D6A58"><circle cx="58" cy="226" r="15"/><circle cx="58" cy="268" r="15"/><circle cx="58" cy="310" r="15"/><circle cx="58" cy="352" r="15"/><circle cx="58" cy="394" r="15"/></g>
+<g font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle"><text x="58" y="232">1</text><text x="58" y="274">2</text><text x="58" y="316">3</text><text x="58" y="358">4</text><text x="58" y="400">5</text></g>
+<g font-size="21" fill="#16232B">
+<text x="86" y="233"><tspan font-weight="800">GAK</tspan> – kljuka vedno na isti višini (GAM: na sredini)</text>
+<text x="86" y="275"><tspan font-weight="800">2225</tspan> – največja višina krila v milimetrih</text>
+<text x="86" y="317"><tspan font-weight="800">-2</tspan> – število zapornih zatičev na letvi</text>
+<text x="86" y="359"><tspan font-weight="800">G1050</tspan> – kljuka 1050 mm od spodnjega roba krila</text>
+<text x="86" y="401"><tspan font-weight="800">FFH 1975-2225</tspan> – za krila, visoka 1975–2225 mm</text>
+</g>
+</svg>
